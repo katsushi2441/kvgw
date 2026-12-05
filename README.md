@@ -24,6 +24,7 @@ PHP が動くレンタルサーバーか社内のサーバーに置いて使い�
 | **ワークフロー** | 稟議書・休暇届・経費精算などの申請。フォームと承認の経路を決められる・承認／差し戻し／却下・履歴・CSV |
 | **共有スケジュール** | 全員に公開。スマートフォンの標準カレンダーに取り込める（Core） |
 | **社員マスタ・アカウント** | 社員番号＋パスワード／Google Workspace／Microsoft 365。担当・責任者・管理者（Core） |
+| **AI の窓口（MCP）** | Claude などの AI が、社員ひとりの権限でメッセージ・掲示・ToDo・施設予約・ワークフローを読む。読むだけ・呼び出しは記録に残る |
 | **業務アプリの追加** | `apps/` に定義ファイルを1枚置くと、日報・点検記録などが増える（Core） |
 
 ## ファイル
@@ -36,6 +37,8 @@ PHP が動くレンタルサーバーか社内のサーバーに置いて使い�
 | `public/kvgw_facility.php` | 施設予約 |
 | `public/kvgw_todo.php` | ToDo |
 | `public/kvgw_workflow.php` | ワークフロー |
+| `public/kvgw_api.php` | AI の窓口（`?api=mcp`・読むだけ。設定に合言葉が無ければ閉じている） |
+| `public/kvgw_mcp.php` | 手元の PC に置く MCP のブリッジ（`claude mcp add kvgw -e KVGW_URL=… -e KVGW_TOKEN=… -- php kvgw_mcp.php`） |
 | `public/kvgwc*.php` `public/apps/` | Core（同梱） |
 | `scripts/check_kvgw.php` | 5つの機能の検証（221件） |
 | `scripts/check_kvgwc.php` | Core の検証（214件） |

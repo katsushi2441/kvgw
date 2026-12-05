@@ -27,6 +27,9 @@ require_once __DIR__ . '/kvgwc_auth.php';
 require_once __DIR__ . '/kvgwc_form.php';
 require_once __DIR__ . '/kvgwc_ical.php';
 
+/* AI の窓口（?api=mcp・読むだけ。kvgw_api.php があり、設定に kvgw_api_tokens() があるときだけ開く。2026-12-05） */
+if (isset($_GET['api']) && $_GET['api'] === 'mcp' && function_exists('kvgw_dispatch') && file_exists(__DIR__ . '/kvgw_api.php')) { require __DIR__ . '/kvgw_api.php'; exit; }
+
 kv_session_start();
 
 $do   = isset($_GET['do']) ? preg_replace('/[^a-z]/', '', $_GET['do']) : '';

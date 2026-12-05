@@ -81,6 +81,14 @@ function kvgwc_depts() {
 // define('KVGW_DAY_START', 8);
 // define('KVGW_DAY_END', 20);
 
+/* ---- AI の窓口（MCP・読むだけ） ----
+ * Claude などの AI に、メッセージ・掲示・ToDo・施設予約・ワークフローを読ませる。
+ * 合言葉ごとに「どの社員として読むか」を決める。AI はその社員が画面で見られるものだけを読み、送信・予約・承認はできない。
+ * 合言葉は php -r "echo bin2hex(random_bytes(32));" で作る（32文字以上）。右はその社員のメールか社員番号。
+ * 書かなければ窓口は閉じている。手元の PC には kvgw_mcp.php を置く（使い方はそのファイルの先頭）。
+ */
+// function kvgw_api_tokens() { return array('ここに合言葉' => 'A-002'); }
+
 /* ---- デモモード ----
  * true にすると画面にデモ表示が出る。本番では false のまま。
  */

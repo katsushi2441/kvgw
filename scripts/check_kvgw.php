@@ -445,7 +445,7 @@ $nav = kvgw_nav($suzuki, 'gw:message');
 ok(strpos($nav, 'm=message') !== false && strpos($nav, 'm=facility') !== false && strpos($nav, 'm=todo') !== false
    && strpos($nav, 'm=bulletin') !== false && strpos($nav, 'm=workflow') !== false && strpos($nav, 'class="on"') !== false, 'タブに5つの機能が出る');
 $src = file_get_contents(dirname(__DIR__) . '/public/kvgwc.php');
-ok(substr_count($src, "function_exists('kvgw_") === 6 && strpos($src, "file_exists(__DIR__ . '/kvgw.php')") !== false, 'Core の拡張点が7か所そろっている(kvgw.php が無くても Core は動く)', substr_count($src, "function_exists('kvgw_"));
+ok(substr_count($src, "function_exists('kvgw_") === 7 && strpos($src, "'/kvgw_api.php'") !== false && strpos($src, "file_exists(__DIR__ . '/kvgw.php')") !== false, 'Core の拡張点が8か所そろっている(AI の窓口を含む。kvgw.php が無くても Core は動く)', substr_count($src, "function_exists('kvgw_"));
 ok(strpos(kvgw_css(), '<') === false, 'CSS にタグが混ざっていない');
 foreach (array('gw_messages', 'gw_facilities', 'gw_reservations', 'gw_todos', 'gw_bbs_cats', 'gw_bulletins', 'gw_wf_forms', 'gw_wf_requests') as $ledger) {
     ok(file_exists(kv_path($ledger)), '台帳 ' . $ledger . ' が Core と同じ置き場所にできる');
